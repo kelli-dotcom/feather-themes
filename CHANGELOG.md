@@ -12,6 +12,20 @@ as long as they want.
 
 - New skill: `skills/media-light/` — lightens images, videos, animations, and GIFs without losing quality. Images: right size, WebP or AVIF, compress without over-compressing, lazy load. Videos: MP4 with H.264 (or H.265, WebM), right resolution and bitrate, short, poster image first. Animations: CSS, not video. GIFs: convert to video or replace with CSS; a GIF is heavy, poor quality, no sound. No theme, token, or engine file changed.
 
+## 2.0.6 — 2026-11-28
+
+What changed in this release:
+
+- Three new skills: `skills/mood-picker/` — names the mood for the moment, using the preview page's own words for the 10 moods; `skills/theme-picker/` — names the theme for the time and the task, with the 12-flagship table and the night rule (never a light theme after 9 at night); `skills/site-orchestrator/` — lays out the whole repo and picks its pieces, in order, theme last. All three under 8 KB, owner-agnostic, trigger lines, real cases with sources, one-line rules, the tag. No theme, token, or engine file changed.
+
+What breaks in 2.0.6:
+
+- Nothing breaking.
+
+What a dev should check before updating:
+
+- Read this entry first, then update only if they want the new bits.
+
 ## 2.0.5 — 2026-11-28
 
 What changed in this release:
