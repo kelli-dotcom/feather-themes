@@ -12,6 +12,23 @@ as long as they want.
 
 - New skill: `skills/media-light/` — lightens images, videos, animations, and GIFs without losing quality. Images: right size, WebP or AVIF, compress without over-compressing, lazy load. Videos: MP4 with H.264 (or H.265, WebM), right resolution and bitrate, short, poster image first. Animations: CSS, not video. GIFs: convert to video or replace with CSS; a GIF is heavy, poor quality, no sound. No theme, token, or engine file changed.
 
+## 2.0.5 — 2026-11-28
+
+What changed in this release:
+
+- agent-etiquette synced from its canonical (keeps this repo's own signature color).
+- repo-audit synced from its canonical.
+- skill-use synced from its canonical.
+- likeness-gate synced from its canonical.
+
+What breaks in 2.0.5:
+
+- Nothing breaking.
+
+What a dev should check before updating:
+
+- Read this entry first, then update only if they want the new bits.
+
 ## 2.0.4 — 2026-11-28
 
 What changed in this release:
