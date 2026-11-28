@@ -12,6 +12,29 @@ as long as they want.
 
 - New skill: `skills/media-light/` — lightens images, videos, animations, and GIFs without losing quality. Images: right size, WebP or AVIF, compress without over-compressing, lazy load. Videos: MP4 with H.264 (or H.265, WebM), right resolution and bitrate, short, poster image first. Animations: CSS, not video. GIFs: convert to video or replace with CSS; a GIF is heavy, poor quality, no sound. No theme, token, or engine file changed.
 
+## 2.0.4 — 2026-11-28
+
+What changed in this release:
+
+- Four skills retro-updated to the maker's standard (title, trigger, job,
+  steps, what it is not, what it never does, real cases, the rule in one
+  line, the tag, under 8 KB): `skills/lightweight-themes/`,
+  `skills/media-light/`, `skills/tactile-button-press/`, and
+  `skills/theme-contrast/`. No theme, token, or engine file changed.
+
+What breaks in 2.0.4:
+
+- Nothing breaking. No theme id was removed or renamed. The `apply`
+  command works exactly as it did before.
+
+What a dev should check before updating:
+
+- Read this entry first, then update only if they want the new bits.
+- Run `node bin/feather-fix.mjs` (dry run) and
+  `node bin/feather-themes.mjs verify-all` after updating.
+- If they do not want any of this, they can stay on their old version.
+  Nothing will change in their project until they run the update.
+
 ## 2.0.3 — 2026-11-25
 
 What changed in this release:
