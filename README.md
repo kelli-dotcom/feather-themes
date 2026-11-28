@@ -13,6 +13,9 @@ Come in. Everything here has its place, and nothing is missing.
 - `skills/lightweight-themes/` — the agent skill for theming any app.
 - `skills/theme-contrast/` — the agent skill that keeps text visible when themes change.
 - `skills/media-light/` — the agent skill that lightens images, videos, animations, and GIFs without losing quality.
+- `skills/mood-picker/` — the agent skill that names the mood for the moment.
+- `skills/theme-picker/` — the agent skill that names the theme for the time and the task.
+- `skills/site-orchestrator/` — the agent skill that lays out the whole repo and picks its pieces.
 - [Live Use-Case Studio](https://kelli-dotcom.github.io/feather-themes/preview/) — interactive theme explorer, web or offline.
 
 Use it: `node bin/feather-themes.mjs apply morning-rose --format=css --out=./theme.css`
