@@ -12,6 +12,20 @@ as long as they want.
 
 - New skill: `skills/media-light/` — lightens images, videos, animations, and GIFs without losing quality. Images: right size, WebP or AVIF, compress without over-compressing, lazy load. Videos: MP4 with H.264 (or H.265, WebM), right resolution and bitrate, short, poster image first. Animations: CSS, not video. GIFs: convert to video or replace with CSS; a GIF is heavy, poor quality, no sound. No theme, token, or engine file changed.
 
+## 2.0.7 — 2026-11-28
+
+What changed in this release:
+
+- 33 new themes, 1,092 → 1,125: three new flagships — espresso (dark, warm brown; early mornings), rosewood (dark, soft rose; the romantic flagship), heaven (light, soft white; balances Dracula) — plus one new hue in five moods (calm, morning, night, focus, grounded), 30 new generated themes. Flagships 12 → 15, generated 1,080 → 1,110. All 1,125 themes pass WCAG AA text, AAA text, and AA muted, 0 duplicates. The theme-picker and site-orchestrator skills carry the new flagships and counts. `themes/tokens.json` version synced to 2.0.7.
+
+What breaks in 2.0.7:
+
+- Nothing breaking. No theme id was removed or renamed. The `apply` command works exactly as it did before.
+
+What a dev should check before updating:
+
+- Read this entry first, then update only if they want the new bits.
+
 ## 2.0.6 — 2026-11-28
 
 What changed in this release:
