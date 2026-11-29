@@ -16,7 +16,7 @@
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--ft-bg); color: var(--ft-text); }
     .muted { color: var(--ft-muted); }
-    .logo { width: 96px; height: auto; display: block; margin: 0 auto; }
+    .logo { width: 96px; height: auto; display: block; margin: 0 auto; color: var(--ft-text); }
     header { text-align: center; padding: 24px 0 8px; }
     select { min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--ft-border); background: var(--ft-bg); color: var(--ft-text); font-family: inherit; font-size: 1rem; width: 100%; }
   </style>
@@ -24,7 +24,35 @@
 <body>
   <div class="ft-wrap" style="max-width:720px;padding:28px 0 56px;">
     <header>
-      <img class="logo" src="../assets/feather-themes-logo.svg" alt="Feather Themes logo" width="96" height="105" />
+      <!-- Logo inlined (not an <img>) so the wordmark, outline, and quill
+           use currentColor and follow the selected theme. The feather stripes
+           keep their own colours. The shared asset file
+           assets/feather-themes-logo.svg is unchanged. -->
+      <svg class="logo" viewBox="0 0 512 560" width="96" height="105" role="img" aria-label="Feather Themes logo" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="vaneClip">
+            <path d="M256,16 C330,110 372,210 356,320 C342,410 300,452 256,462 C212,452 170,410 156,320 C140,210 182,110 256,16 Z"/>
+          </clipPath>
+        </defs>
+        <g clip-path="url(#vaneClip)">
+          <rect x="120" y="16" width="272" height="38" fill="#10b981"/>
+          <rect x="120" y="54" width="272" height="38" fill="#be5a74"/>
+          <rect x="120" y="92" width="272" height="38" fill="#0f766e"/>
+          <rect x="120" y="130" width="272" height="38" fill="#e5989b"/>
+          <rect x="120" y="168" width="272" height="38" fill="#a78bfa"/>
+          <rect x="120" y="206" width="272" height="38" fill="#7dcfff"/>
+          <rect x="120" y="244" width="272" height="38" fill="#a6e3a1"/>
+          <rect x="120" y="282" width="272" height="38" fill="#50fa7b"/>
+          <rect x="120" y="320" width="272" height="38" fill="#34d399"/>
+          <rect x="120" y="358" width="272" height="38" fill="#88c0d0"/>
+          <rect x="120" y="396" width="272" height="34" fill="#059669"/>
+          <rect x="120" y="430" width="272" height="38" fill="#047857"/>
+        </g>
+        <path d="M256,16 C330,110 372,210 356,320 C342,410 300,452 256,462 C212,452 170,410 156,320 C140,210 182,110 256,16 Z" fill="none" stroke="currentColor" stroke-width="4"/>
+        <path d="M256,16 L256,500" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M256,462 L256,500" stroke="currentColor" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <text x="256" y="548" text-anchor="middle" font-family="Lora, Georgia, serif" font-size="44" font-weight="600" letter-spacing="2" fill="currentColor">feather-themes</text>
+      </svg>
       <p style="margin:14px 0 0;">1,125 themes that change with the time of day.</p>
       <p style="margin:16px 0 0;"><a class="ft-btn" href="https://github.com/kelli-dotcom/feather-themes" target="_blank" rel="noopener">Get started &rarr; GitHub</a></p>
     </header>
@@ -91,7 +119,7 @@
   </div>
 
   <script type="module">
-    import { COGNITIVE_STATES, generateAllScientificThemes, toCssBlock } from "../src/engine.mjs";
+    import { COGNITIVE_STATES, generateAllScientificThemes, toCssBlock, relativeLuminance } from "../src/engine.mjs";
     import { startAuto, stopAuto, FEATHER_MODE_KEY } from "../auto/feather-auto-time.js";
 
     const SCIENTIFIC_FLAGSHIPS = [
@@ -129,10 +157,23 @@
     const generated = generateAllScientificThemes();
     const stateList = document.getElementById("stateList");
     stateList.innerHTML = COGNITIVE_STATES.map(s => `<button type="button" class="ft-btn-secondary" data-state="${s.id}" style="text-align:left;display:block;width:100%;"><strong>${s.label}</strong><span style="display:block;font-weight:normal;margin-top:2px;">${STATE_WORDS[s.id]}</span></button>`).join("");
+    // One dynamic option in the theme picker for the active generated theme.
+    // A state-tile tap applies a generated theme, and the picker must show
+    // the theme that is actually active, not the last flagship picked.
+    let generatedOption = null;
+    function syncSelectToGenerated(theme) {
+      if (!generatedOption) {
+        generatedOption = document.createElement("option");
+        flagshipSel.appendChild(generatedOption);
+      }
+      generatedOption.value = theme.id;
+      generatedOption.textContent = theme.label;
+      flagshipSel.value = theme.id;
+    }
     stateList.querySelectorAll("button").forEach(btn => {
       btn.onclick = () => {
         const theme = generated.find(x => x.state === btn.dataset.state);
-        if (theme) { applyTheme(theme, true); document.getElementById("activePurpose").textContent = STATE_WORDS[btn.dataset.state]; }
+        if (theme) { applyTheme(theme, true); syncSelectToGenerated(theme); document.getElementById("activePurpose").textContent = STATE_WORDS[btn.dataset.state]; }
       };
     });
 
@@ -148,6 +189,11 @@
       }
       const r = document.documentElement.style;
       document.documentElement.dataset.theme = t.id;
+      // Native controls (the picker's dropdown list, scrollbars) follow the
+      // theme too. Generated themes carry a mode; flagships derive it from
+      // the background, since themes.css has no rule for generated ids.
+      const mode = t.mode || (relativeLuminance(t.tokens.bg) > 0.5 ? "light" : "dark");
+      r.setProperty("color-scheme", mode);
       r.setProperty("--ft-bg", t.tokens.bg);
       r.setProperty("--ft-surface", t.tokens.surface);
       r.setProperty("--ft-surface-solid", t.tokens.surfaceSolid || t.tokens.surface);
@@ -160,7 +206,11 @@
 
     window.__pickFlagship = (id) => {
       const f = SCIENTIFIC_FLAGSHIPS.find(x => x.id === id);
-      if (f) { flagshipSel.value = f.id; applyTheme(f, true); }
+      if (f) { flagshipSel.value = f.id; applyTheme(f, true); return; }
+      // The picker's dynamic option for an active generated theme (added by
+      // a state-tile tap). Re-selecting it re-applies that generated theme.
+      const g = generated.find(x => x.id === id);
+      if (g) { flagshipSel.value = g.id; applyTheme(g, true); document.getElementById("activePurpose").textContent = STATE_WORDS[g.state]; }
     };
 
     flagshipSel.onchange = () => window.__pickFlagship(flagshipSel.value);
