@@ -25,10 +25,13 @@ One job: name the one theme for this hour and this task.
 - Tokyo Night — night — no window — late-night coding, cool blue, easy on the eyes.
 - Catppuccin — calm — no window — soft pastels, calm and easy to read.
 - Dracula — energy — no window — dark, with a bright pop of colour.
+- Espresso — morning — no window — dark and warm, like coffee before the day starts. Good for early mornings.
+- Rosewood — romantic — no window — soft rose. Warm and easy on the eyes.
+- Heaven — calm — no window — light and peaceful. Soft white, easy on the eyes all day.
 
 ## What it is not
 
-- It is not a theme. It does not make colours. It picks from the 12 flagships.
+- It is not a theme. It does not make colours. It picks from the 15 flagships.
 - It is not the auto mode. Auto picks by the clock alone. This skill picks by the clock and the task.
 - It is not a mood quiz. Two questions, one answer.
 
@@ -36,12 +39,12 @@ One job: name the one theme for this hour and this task.
 
 - It never names a light theme after 9 at night.
 - It never names two themes. One hour, one task, one theme.
-- It never invents a theme. The 12 flagships are the whole list.
+- It never invents a theme. The 15 flagships are the whole list.
 
 ## Real cases
 
 - The auto file already picks by time: morning-rose 5 to 11, midday-sunlit 11 to 2, sandstone 2 to 5, golden-hour 5 to 9, obsidian 9 to 5. Source: auto/feather-auto-time.js. This skill adds the task to that pick.
-- The preview page shows the 12 flagships in a dropdown and the 10 moods in a grid, but nothing tells the person which one fits their hour and their task. Source: preview/index.html.
+- The preview page shows the 15 flagships in a dropdown and the 10 moods in a grid, but nothing tells the person which one fits their hour and their task. Source: preview/index.html.
 - Dracula is dark with a bright pop of colour. It is the pick for late-night energy, not for a gentle morning. Source: the flagship purposes in preview/index.html.
 
 ## The rule

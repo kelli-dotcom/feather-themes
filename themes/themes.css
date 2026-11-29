@@ -1,4 +1,4 @@
-/* Feather Themes — 12 Zero-Dependency Lightweight Themes (2,976 bytes, ~3 KB total)
+/* Feather Themes — 15 Zero-Dependency Lightweight Themes (3,678 bytes, ~4 KB total)
  * Built by CRTA Tech Solutions | MIT License
  * Used in Openflex: https://github.com/kelli-dotcom/openflex
  */
@@ -134,4 +134,37 @@
   --ft-text: #1c1917;
   --ft-muted: #57534e;
   --ft-accent: #047857;
+}
+
+[data-theme="espresso"] {
+  color-scheme: dark;
+  --ft-bg: #17100a;
+  --ft-surface: rgba(37, 26, 17, 0.88);
+  --ft-surface-solid: #251a11;
+  --ft-border: #3d2c1d;
+  --ft-text: #f5ebe1;
+  --ft-muted: #c9ab8d;
+  --ft-accent: #d08a4e;
+}
+
+[data-theme="rosewood"] {
+  color-scheme: dark;
+  --ft-bg: #1d1216;
+  --ft-surface: rgba(43, 27, 33, 0.88);
+  --ft-surface-solid: #2b1b21;
+  --ft-border: #4d2f3a;
+  --ft-text: #f9ecef;
+  --ft-muted: #d6a8b5;
+  --ft-accent: #e5989b;
+}
+
+[data-theme="heaven"] {
+  color-scheme: light;
+  --ft-bg: #fdfaf3;
+  --ft-surface: #ffffff;
+  --ft-surface-solid: #ffffff;
+  --ft-border: #e6dccb;
+  --ft-text: #1c1917;
+  --ft-muted: #57534e;
+  --ft-accent: #b45309;
 }

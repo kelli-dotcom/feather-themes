@@ -14,8 +14,8 @@ One job: decide how the whole repo works together — what each piece does, in w
 
 ## The pieces
 
-- The themes — 12 flagships and 1,080 generated. The flagships are fixed and named. The generated ones come from the engine, 10 moods, 108 each.
-- The engine — src/engine.mjs. It makes the 1,080 generated themes. It does not pick one.
+- The themes — 15 flagships and 1,110 generated. The flagships are fixed and named. The generated ones come from the engine, 10 moods, 111 each.
+- The engine — src/engine.mjs. It makes the 1,110 generated themes. It does not pick one.
 - The switcher — switcher/feather-switcher.js. It flips one data-theme attribute. The components stay the same, only the colours change.
 - The auto mode — auto/feather-auto-time.js. It picks by the clock alone: morning-rose 5 to 11, midday-sunlit 11 to 2, sandstone 2 to 5, golden-hour 5 to 9, obsidian 9 to 5.
 - The UI kit — 10 files: layout, fonts, buttons, forms, navigation, icons, bullets, lines, graphics, animations. Icons: 86. Markers: 6. Dividers: 6.
@@ -38,7 +38,7 @@ One job: decide how the whole repo works together — what each piece does, in w
 
 ## Real cases
 
-- The preview page top is the order: the logo, the line "1,092 themes that change with the time of day.", the Get started button, then the Customize section with the dropdown and the Auto Time button. Source: preview/index.html.
+- The preview page top is the order: the logo, the line "1,125 themes that change with the time of day.", the Get started button, then the Customize section with the dropdown and the Auto Time button. Source: preview/index.html.
 - The UI kit holds 10 files: layout, fonts, buttons, forms, navigation, icons, bullets, lines, graphics, animations. Source: the live ui/ tree.
 - The theme engine is 6,089 bytes and the switcher flips one data-theme attribute. The components stay the same, only the colours change. Source: src/engine.mjs and switcher/feather-switcher.js.
 
