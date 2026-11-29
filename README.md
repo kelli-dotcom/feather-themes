@@ -4,10 +4,10 @@
 
 Come in. Everything here has its place, and nothing is missing.
 
-1,092 WCAG 2.1 AA/AAA themes in 10 photobiology states. Light on low-RAM devices. Zero dependencies.
+1,125 WCAG 2.1 AA/AAA themes in 10 photobiology states. Light on low-RAM devices. Zero dependencies.
 
-- `themes/` — the 12 flagships (`themes.css`, `tokens.json`); the engine builds the other 1,080.
-- `src/engine.mjs` — builds the 1,080 generated themes.
+- `themes/` — the 15 flagships (`themes.css`, `tokens.json`); the engine builds the other 1,110.
+- `src/engine.mjs` — builds the 1,110 generated themes.
 - `bin/feather-themes.mjs` — list, apply, and verify themes.
 - `ui/` — fonts, buttons, icons (86), forms, layout, navigation, animations, graphics, bullets (6), lines (6).
 - `skills/lightweight-themes/` — the agent skill for theming any app.
