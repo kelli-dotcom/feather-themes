@@ -63,7 +63,7 @@ A photo straight from a phone is 3,000 or 4,000 pixels wide. A video is shot in 
 
 ## Real cases
 
-- The icon set was checked icon by icon against five libraries. 25 of the 31 original icons were redrawn fresh, 55 new icons were added, and all 86 now total 26,306 bytes, 292 bytes per icon on average, with no gradients and no filters. Source: feather-themes CHANGELOG, Unreleased, and HANDOFF, 2026-11-27.
+- The icon set was checked icon by icon against five libraries. 25 of the 31 original icons were redrawn fresh, 55 new icons were added, and all 86 now total 27,331 bytes in 5 files, about 293 bytes per icon on average, with no gradients and no filters. Source: feather-themes CHANGELOG, Unreleased, and HANDOFF, 2026-11-27.
 - Bullets and lines were added as CSS only: ui/bullets.css holds 6 markers and ui/lines.css holds 6 dividers, no images, no JavaScript, colours from the theme tokens only. Source: feather-themes CHANGELOG, Unreleased.
 
 ## The rule
