@@ -1,6 +1,7 @@
 /* Feather Layout — one grid, one spacing scale, feather light.
    Use on its own, or with ui/fonts.css, ui/buttons.css,
-   ui/graphics.css, ui/icons.svg, and ui/animations.css.
+   ui/graphics.css, ui/icons-1.svg to ui/icons-5.svg,
+   and ui/animations.css.
    Spacing is 8, 16, 24, 32, and 48 only. If a space is not
    one of those, use the closest one, do not invent a new one.
    Colours come only from the theme tokens in themes/themes.css,

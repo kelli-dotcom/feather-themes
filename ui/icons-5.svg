@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- Feather Themes icons, sprite 5 of 5 — 17 icons, ft-moon to ft-shape-hexagon.
+       Drawn fresh for this kit. None copied from another icon set.
+       currentColor only, so icons flip with data-theme and auto time mode.
+       Use: <svg class="ft-icon" aria-hidden="true"><use href="ui/icons-5.svg#ft-moon"/></svg> -->
+  <symbol id="ft-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>Moon</title><path d="M17 3.5A8.5 8.5 0 1 0 17 20.5 10 10 0 0 1 17 3.5z"/><path d="M19 5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+  <symbol id="ft-number-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>Number 0</title><ellipse cx="12" cy="12" rx="5" ry="7"/></symbol>
+  <symbol id="ft-number-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>Number 1</title><path d="M9.5 7.5L13 5v14"/></symbol>
+  <symbol id="ft-number-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>Number 2</title><path d="M7 6.5h7a3.5 3.5 0 0 1 0 7H9.5A3.5 3.5 0 0 0 6 17v2h12"/></symbol>
+  <symbol id="ft-number-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>Number 3</title><path d="M8 5.5h7a3.5 3.5 0 0 1 0 7H9M15 12.5a3.5 3.5 0 0 1 0 7H8"/></symbol>
+  <symbol id="ft-number-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>Number 4</title><path d="M16 5v14.5M16 5L7 13.5h11"/></symbol>
+  <symbol id="ft-number-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>Number 5</title><path d="M17 5.5H8v5.5h6.5a3.5 3.5 0 0 1 0 7H8"/></symbol>
+  <symbol id="ft-number-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>Number 6</title><circle cx="12" cy="15" r="4"/><path d="M12 11C10 8 10.5 5 13 3.5c1.5-.8 3-.5 3.8.8"/></symbol>
+  <symbol id="ft-number-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>Number 7</title><path d="M7 5.5h10L10 19.5"/></symbol>
+  <symbol id="ft-number-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>Number 8</title><ellipse cx="12" cy="8.5" rx="4.5" ry="3.5"/><ellipse cx="12" cy="15.5" rx="5" ry="4"/></symbol>
+  <symbol id="ft-number-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>Number 9</title><circle cx="12" cy="9" r="4"/><path d="M12 13c1 3.5-.5 6.5-3 8.5-1.5.8-3 .5-3.8-.8"/></symbol>
+  <symbol id="ft-shape-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>Shape circle</title><circle cx="12" cy="12" r="9"/></symbol>
+  <symbol id="ft-shape-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>Shape square</title><rect x="4" y="4" width="16" height="16" rx="3"/></symbol>
+  <symbol id="ft-shape-triangle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>Shape triangle</title><path d="M12 4.5L20.5 19.5H3.5z"/></symbol>
+  <symbol id="ft-shape-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>Shape star</title><path d="M12 4l3.2 3.6 4.4 1.9-2.4 4.2-.5 4.8-4.7-1-4.7 1-.5-4.8-2.4-4.2 4.4-1.9z"/></symbol>
+  <symbol id="ft-shape-diamond" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>Shape diamond</title><path d="M12 3.5L20.5 12 12 20.5 3.5 12z"/></symbol>
+  <symbol id="ft-shape-hexagon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>Shape hexagon</title><path d="M7 4.5h10l5 7.5-5 7.5H7l-5-7.5z"/></symbol>
+</svg>

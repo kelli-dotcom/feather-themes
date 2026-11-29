@@ -1,0 +1,121 @@
+{
+  "total": 86,
+  "sprites": [
+    {
+      "file": "ui/icons-1.svg",
+      "count": 18,
+      "icons": [
+        "ft-home",
+        "ft-menu",
+        "ft-close",
+        "ft-search",
+        "ft-arrow-right",
+        "ft-arrow-left",
+        "ft-check",
+        "ft-link",
+        "ft-mail",
+        "ft-star",
+        "ft-alien",
+        "ft-heart",
+        "ft-laptop",
+        "ft-coffee",
+        "ft-clipboard",
+        "ft-briefcase",
+        "ft-rocket",
+        "ft-rainbow"
+      ]
+    },
+    {
+      "file": "ui/icons-2.svg",
+      "count": 17,
+      "icons": [
+        "ft-balloon",
+        "ft-code",
+        "ft-terminal",
+        "ft-database",
+        "ft-cloud",
+        "ft-music",
+        "ft-camera",
+        "ft-gift",
+        "ft-game",
+        "ft-calendar",
+        "ft-bell",
+        "ft-clock",
+        "ft-user",
+        "ft-lips",
+        "ft-cloud-rain",
+        "ft-cloud-sun",
+        "ft-shooting-star"
+      ]
+    },
+    {
+      "file": "ui/icons-3.svg",
+      "count": 17,
+      "icons": [
+        "ft-planet",
+        "ft-plant",
+        "ft-cake",
+        "ft-cupcake",
+        "ft-cooking",
+        "ft-chef-hat",
+        "ft-clothes",
+        "ft-dress",
+        "ft-shoe",
+        "ft-settings",
+        "ft-download",
+        "ft-upload",
+        "ft-lock",
+        "ft-unlock",
+        "ft-eye",
+        "ft-eye-off",
+        "ft-trash"
+      ]
+    },
+    {
+      "file": "ui/icons-4.svg",
+      "count": 17,
+      "icons": [
+        "ft-edit",
+        "ft-plus",
+        "ft-minus",
+        "ft-filter",
+        "ft-sort",
+        "ft-grid",
+        "ft-list",
+        "ft-user-plus",
+        "ft-users",
+        "ft-message",
+        "ft-phone",
+        "ft-video",
+        "ft-mic",
+        "ft-speaker",
+        "ft-wifi",
+        "ft-battery",
+        "ft-sun"
+      ]
+    },
+    {
+      "file": "ui/icons-5.svg",
+      "count": 17,
+      "icons": [
+        "ft-moon",
+        "ft-number-0",
+        "ft-number-1",
+        "ft-number-2",
+        "ft-number-3",
+        "ft-number-4",
+        "ft-number-5",
+        "ft-number-6",
+        "ft-number-7",
+        "ft-number-8",
+        "ft-number-9",
+        "ft-shape-circle",
+        "ft-shape-square",
+        "ft-shape-triangle",
+        "ft-shape-star",
+        "ft-shape-diamond",
+        "ft-shape-hexagon"
+      ]
+    }
+  ]
+}

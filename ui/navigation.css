@@ -1,6 +1,7 @@
 /* Feather Navigation — one simple menu, feather light.
    Use on its own, or with ui/fonts.css, ui/buttons.css,
-   ui/layout.css, ui/forms.css, ui/graphics.css, ui/icons.svg,
+   ui/layout.css, ui/forms.css, ui/graphics.css, ui/icons-1.svg
+   to ui/icons-5.svg,
    and ui/animations.css.
    One menu, that works on a phone and on a computer, with
    no library to load to do it. Links are in a row on a
@@ -18,7 +19,7 @@
    links, .ft-nav-link for one link, .ft-nav-current for
    the page you are on now. The menu button, if you need
    one on a phone, is .ft-btn from ui/buttons.css, with
-   the menu icon from ui/icons.svg. */
+   the menu icon from ui/icons-1.svg. */
 
 .ft-nav {
   display: flex;

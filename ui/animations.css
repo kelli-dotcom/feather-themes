@@ -1,6 +1,6 @@
 /* Feather Animations — cheap motion only, feather light.
    Use on its own, or with ui/fonts.css, ui/buttons.css,
-   ui/graphics.css, and ui/icons.svg.
+   ui/graphics.css, and ui/icons-1.svg to ui/icons-5.svg.
    Only transform and opacity, nothing else. Those two are
    cheap for a phone to do, and they do not shake the page.
    No flashing, no shaking, no spinning for fun. WCAG 2.3.1:
