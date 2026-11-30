@@ -15,3 +15,4 @@ Completed 2026-11-28 (v2.0.6): three new skills — mood-picker, theme-picker, s
 
 Completed 2026-11-28 (v2.0.7): 33 new themes — espresso, rosewood, heaven flagships + 1 new hue in calm, morning, night, focus, grounded; 1,125 themes, 0 duplicates, 0 contrast failures; tokens.json version synced to 2.0.7.
 Completed 2026-11-29: docs/START_HERE.md filled — the plain start-here page (where you stand, what this is, what you need).
+Completed 2026-11-30: new skill — same-mark-everywhere. The wordmark and the logo are the same everywhere they are posted, checked against assets/feather-themes-logo.svg and themes/tokens.json before shipping.

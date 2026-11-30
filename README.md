@@ -18,6 +18,7 @@ Come in. Everything here has its place, and nothing is missing.
 - `skills/theme-picker/` — the agent skill that names the theme for the time and the task.
 - `skills/family-auto/` — the agent skill that keeps the theme you picked all day, changing only the light with the time of day.
 - `skills/site-orchestrator/` — the agent skill that lays out the whole repo and picks its pieces.
+- `skills/same-mark-everywhere/` — the agent skill that keeps the wordmark and the logo the same everywhere they are posted.
 - [Live Use-Case Studio](https://kelli-dotcom.github.io/feather-themes/preview/) — interactive theme explorer, web or offline.
 
 Use it: `node bin/feather-themes.mjs apply morning-rose --format=css --out=./theme.css`
