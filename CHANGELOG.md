@@ -5,6 +5,8 @@ first, then chooses whether to update, and stays on the old version as long as t
 
 ## Unreleased
 
+- Heaven calibrated: accent `#b45309` → `#92400e` (4.82:1 → 6.80:1 on the page background, real AA headroom now) and border `#e6dccb` → `#cbb98d` (1.30:1 → 1.85:1, so cards, boxes, and the picker keep a visible edge). Background, surface, text, and muted are unchanged — text 16.78:1 and muted 7.32:1 were already AAA. All 1,125 themes still pass AA, 0 failures.
+
 - Lighter files: the demo GIF is now one small still picture (`assets/demo.webp`), the 86 icons live in 5 small files (`ui/icons-1.svg` to `ui/icons-5.svg`, each under 8 KB) instead of one 26,306-byte file, and this file and `MASTER_MANIFEST.md` are shorter. Same 86 icons, same themes, nothing else changed.
 
 - Bullets and lines: `ui/bullets.css` (6 markers: feather, diamond, chevron, dash, check, dot) and `ui/lines.css` (6 dividers: hairline, accent, dotted, fade, mark, double). CSS only, no images, no JavaScript. The feather marker is the signature leaf, drawn fresh. All colours come from the theme tokens only, so both files flip with the theme.
