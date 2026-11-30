@@ -65,6 +65,7 @@
       <p id="activePurpose" style="margin:12px 0 0;"></p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">
         <button id="autoBtn" class="ft-btn" type="button">Auto Time</button>
+        <button id="familyBtn" class="ft-btn-secondary" type="button">Stay with this theme</button>
       </div>
     </section>
 
@@ -121,6 +122,7 @@
   <script type="module">
     import { COGNITIVE_STATES, generateAllScientificThemes, toCssBlock, relativeLuminance } from "../src/engine.mjs";
     import { startAuto, stopAuto, FEATHER_MODE_KEY } from "../auto/feather-auto-time.js";
+    import { startFamilyAuto, stopFamilyAuto } from "../auto/family-auto.js";
 
     const SCIENTIFIC_FLAGSHIPS = [
       { id: "calm-lavender", label: "Calm Lavender", purpose: "For hard days — job search, money, exam prep.", tokens: { bg: "#161524", surface: "#211f36", surfaceSolid: "#211f36", border: "#3a375c", text: "#eceaf9", muted: "#b4afd8", accent: "#a78bfa" } },
@@ -185,6 +187,7 @@
       active = t;
       if (isManual) {
         stopAuto();
+        stopFamilyAuto();
         try { localStorage.setItem(FEATHER_MODE_KEY, "manual"); } catch {}
       }
       const r = document.documentElement.style;
@@ -216,6 +219,7 @@
     flagshipSel.onchange = () => window.__pickFlagship(flagshipSel.value);
 
     document.getElementById("autoBtn").onclick = () => {
+      stopFamilyAuto();
       const win = startAuto();
       if (win) {
         const f = SCIENTIFIC_FLAGSHIPS.find(x => x.id === win.theme) || SCIENTIFIC_FLAGSHIPS[0];
@@ -223,6 +227,13 @@
         applyTheme(f, false);
         document.getElementById("copyStatus").textContent = `Auto Time active: ${win.theme}`;
       }
+    };
+
+    document.getElementById("familyBtn").onclick = () => {
+      stopAuto();
+      const fam = SCIENTIFIC_FLAGSHIPS.find(x => x.id === flagshipSel.value) || SCIENTIFIC_FLAGSHIPS.find(x => x.id === active.id) || SCIENTIFIC_FLAGSHIPS[3];
+      const variant = startFamilyAuto(fam, (v) => applyTheme(v, false));
+      if (variant) document.getElementById("copyStatus").textContent = `Staying with ${fam.label}: ${variant.purpose}`;
     };
 
     document.getElementById("copyCss").onclick = () => {

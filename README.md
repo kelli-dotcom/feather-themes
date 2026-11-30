@@ -16,6 +16,7 @@ Come in. Everything here has its place, and nothing is missing.
 - `skills/media-light/` — the agent skill that lightens images, videos, animations, and GIFs without losing quality.
 - `skills/mood-picker/` — the agent skill that names the mood for the moment.
 - `skills/theme-picker/` — the agent skill that names the theme for the time and the task.
+- `skills/family-auto/` — the agent skill that keeps the theme you picked all day, changing only the light with the time of day.
 - `skills/site-orchestrator/` — the agent skill that lays out the whole repo and picks its pieces.
 - [Live Use-Case Studio](https://kelli-dotcom.github.io/feather-themes/preview/) — interactive theme explorer, web or offline.
 
