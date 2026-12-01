@@ -30,6 +30,12 @@ Use this skill whenever adding personalization themes to a web app (Next.js, Tai
 - It does not choose the owner's colours. It carries the colours the owner chose.
 - It is not a component library. Buttons, forms, and layout live elsewhere in the kit.
 
+## What it never does
+
+- It never installs a theme package. Native CSS and one tokens file are the whole of it.
+- It never adds an eighth token. Seven tokens carry every theme.
+- It never ships a theme where the words fail the contrast gate.
+
 ## Real cases
 
 - Eight pairs of generated themes shared a colour set. The eight colliding dusk hues were nudged by 1 degree, so all 1,092 themes now have a unique colour set (was 1,084), and all of them still pass AA text, AAA text, and AA muted. Source: feather-themes CHANGELOG, 2.0.2.

@@ -13,6 +13,7 @@ Come in. Everything here has its place, and nothing is missing.
 - `assets/` — the logo, the hero banner, and a moving picture from the theme demo.
 - `skills/lightweight-themes/` — the agent skill for theming any app.
 - `skills/theme-contrast/` — the agent skill that keeps text visible when themes change.
+- `skills/tactile-button-press/` — the agent skill that adds a press feel to buttons.
 - `skills/media-light/` — the agent skill that lightens images, videos, animations, and GIFs without losing quality.
 - `skills/mood-picker/` — the agent skill that names the mood for the moment.
 - `skills/theme-picker/` — the agent skill that names the theme for the time and the task.

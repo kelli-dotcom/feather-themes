@@ -1,6 +1,6 @@
 # Family Auto — stay with the theme you picked, all day
 
-Use when a person picks one theme and wants it to stay that theme all day.
+Use when a theme pick must last all day.
 
 One job: keep the family, change only the light with the time of day.
 

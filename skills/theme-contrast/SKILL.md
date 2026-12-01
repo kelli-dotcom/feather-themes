@@ -52,6 +52,12 @@ Switch to each theme, light and dark, and read every part of the page: the logo,
 - It checks the colours the theme already has.
 - It is not a redesign. It fixes the pair that fails, and leaves the rest alone.
 
+## What it never does
+
+- It never ships a theme where any word is hard to read.
+- It never lets a fixed colour stand in for a theme colour.
+- It never checks one theme and calls the rest done. Light and dark, every theme.
+
 ## Real cases
 
 - After the 2.0.2 fix, all 1,080 generated themes pass AA text, AAA text, and AA muted, worst text 8.82, worst muted 5.43. Source: feather-themes CHANGELOG, 2.0.2.

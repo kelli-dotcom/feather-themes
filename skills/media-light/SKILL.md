@@ -61,6 +61,12 @@ A photo straight from a phone is 3,000 or 4,000 pixels wide. A video is shot in 
 - It is not a host. It does not store the media.
 - It makes the file the owner already has lighter. Nothing more.
 
+## What it never does
+
+- It never makes the picture or the motion look worse to save bytes.
+- It never serves a file bigger than the screen shows.
+- It never loads media the reader cannot see yet.
+
 ## Real cases
 
 - The icon set was checked icon by icon against five libraries. 25 of the 31 original icons were redrawn fresh, 55 new icons were added, and all 86 now total 27,331 bytes in 5 files, about 293 bytes per icon on average, with no gradients and no filters. Source: feather-themes CHANGELOG, Unreleased, and HANDOFF, 2026-11-27.

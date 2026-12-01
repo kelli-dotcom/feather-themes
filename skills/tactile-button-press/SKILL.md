@@ -44,6 +44,13 @@ a[role="button"]:active {
 - It is not JavaScript. It is a few lines of CSS.
 - It adds the press feel only. Nothing else moves.
 
+## What it never does
+
+- It never changes a colour. The press is the transform, never a colour change.
+- It never presses a disabled button.
+- It never moves when motion is off.
+- It never needs JavaScript. A few lines of CSS do the whole job.
+
 ## Real cases
 
 - The kit's own buttons carry this exact recipe. ui/buttons.css gives .ft-btn and .ft-btn-secondary touch-action: manipulation, a 90ms transform transition, and translateY(1px) scale(0.98) on :active, with transform only and no colour change. Source: feather-themes ui/buttons.css, live read.
