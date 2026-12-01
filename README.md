@@ -10,7 +10,7 @@ Come in. Everything here has its place, and nothing is missing.
 - `src/engine.mjs` — builds the 1,110 generated themes.
 - `bin/feather-themes.mjs` — list, apply, and verify themes.
 - `ui/` — fonts, buttons, icons (86, in 5 small files), forms, layout, navigation, animations, graphics, bullets (6), lines (6).
-- `assets/` — the logo, the hero banner, and one still picture from the theme demo.
+- `assets/` — the logo, the hero banner, and a moving picture from the theme demo.
 - `skills/lightweight-themes/` — the agent skill for theming any app.
 - `skills/theme-contrast/` — the agent skill that keeps text visible when themes change.
 - `skills/media-light/` — the agent skill that lightens images, videos, animations, and GIFs without losing quality.

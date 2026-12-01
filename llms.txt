@@ -1,6 +1,6 @@
 # Feather Themes
 
-> Zero-dependency, ultra-lightweight (~300B/theme) scientific photobiology CSS & JSON theme engine (1,092 WCAG 2.1 AA/AAA verified themes) + AI agent skill for web and mobile apps.
+> Zero-dependency, ultra-lightweight (~300B/theme) scientific photobiology CSS & JSON theme engine (1,125 WCAG 2.1 AA/AAA verified themes) + AI agent skill for web and mobile apps.
 
 ## Agent Entry Points (All Models)
 - `AGENTS.md` — Project guardrails and model-agnostic rules.
@@ -10,7 +10,7 @@
 - `skills/lightweight-themes/SKILL.md` — Reusable AI agent skill for ultra-light theming.
 
 ## Key Paths
-- `src/engine.mjs` — Deterministic 1,092-theme generator & WCAG contrast verifier.
+- `src/engine.mjs` — Deterministic 1,125-theme generator & WCAG contrast verifier.
 - `bin/feather-themes.mjs` — Zero-dependency CLI (`build`, `verify`, `list`).
 - `themes/themes.css` & `themes/tokens.json` — Generated production tokens.
 - `preview/index.html` — Live zero-dependency interactive theme explorer.

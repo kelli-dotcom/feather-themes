@@ -6,7 +6,7 @@
   <!-- Left block: title, description, real .ft-btn buttons, source line. Text kept inside x=52..650 so it never reaches the right panel. -->
   <text x="52" y="64" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="2">FEATHER-THEMES // APPROVED PHOTOBIOLOGY ENGINE</text>
   <text x="52" y="114" fill="#eceaf9" font-family="Lora, Georgia, serif" font-size="40" font-weight="600">Feather Themes</text>
-  <text x="52" y="148" fill="#b4afd8" font-family="'Source Sans 3', system-ui, -apple-system, sans-serif" font-size="15.5">1,092 WCAG 2.1 AA/AAA verified themes across 10 states.</text>
+  <text x="52" y="148" fill="#b4afd8" font-family="'Source Sans 3', system-ui, -apple-system, sans-serif" font-size="15.5">1,125 WCAG 2.1 AA/AAA verified themes across 10 states.</text>
   <text x="52" y="170" fill="#b4afd8" font-family="'Source Sans 3', system-ui, -apple-system, sans-serif" font-size="15.5">Every palette calibrated to a frequency, a luminance rule,</text>
   <text x="52" y="192" fill="#b4afd8" font-family="'Source Sans 3', system-ui, -apple-system, sans-serif" font-size="15.5">and a human purpose.</text>
 

@@ -23,7 +23,7 @@ gives.
 Repo | Holds | Takes from | Gives to
 --- | --- | --- | ---
 repoverse-master | the seed, the master spec, the shared skills | nothing, it is the source | the standard files, to every repo
-feather-themes | 1,092 themes, the UI kit, the CLI | the seed | themes and UI kit, to openflex, the site, the Vault
+feather-themes | 1,125 themes, the UI kit, the CLI | the seed | themes and UI kit, to openflex, the site, the Vault
 feather-speed | the performance kit | the seed, feather-themes | speed, to openflex
 agent-etiquette | the behaviour skill | the seed | the skill, to every repo
 empathy-marketing-skills | 5 marketing skills | the seed | positioning and story, to Human HQ and the Vault
