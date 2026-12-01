@@ -5,6 +5,8 @@ first, then chooses whether to update, and stays on the old version as long as t
 
 ## Unreleased
 
+- Rosewood accent changed: `#e5989b` → `#e06a5b` (coral rose), so rosewood no longer shares an accent with golden-hour. 5.55:1 on the rosewood background and 4.98:1 on the surface, both AA. Golden-hour keeps `#e5989b`. The logo stripe, the preview page, the social card, the demo, and the OpenFlex theme copy follow the new accent. Text and muted are unchanged.
+
 - New skill: `skills/same-mark-everywhere/` — keeps the wordmark and the logo the same everywhere they are posted, the same way every time. The wordmark is `feather-themes` (Lora, 44, 600, letter-spacing 2, `#1c1917`); the logo is the cut-out feather from `assets/feather-themes-logo.svg`, one stripe per flagship. Every posting is checked against the canonical files before it ships.
 
 - Heaven calibrated: accent `#b45309` → `#92400e` (4.82:1 → 6.80:1 on the page background, real AA headroom now) and border `#e6dccb` → `#cbb98d` (1.30:1 → 1.85:1, so cards, boxes, and the picker keep a visible edge). Background, surface, text, and muted are unchanged — text 16.78:1 and muted 7.32:1 were already AAA. All 1,125 themes still pass AA, 0 failures.

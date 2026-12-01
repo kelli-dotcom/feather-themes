@@ -21,7 +21,7 @@
     <rect x="120" y="316" width="272" height="30" fill="#059669"/>
     <rect x="120" y="346" width="272" height="30" fill="#047857"/>
     <rect x="120" y="376" width="272" height="30" fill="#d08a4e"/>
-    <rect x="120" y="406" width="272" height="30" fill="#e5989b"/>
+    <rect x="120" y="406" width="272" height="30" fill="#e06a5b"/>
     <rect x="120" y="436" width="272" height="30" fill="#92400e"/>
   </g>
   <path d="M256,16 C330,110 372,210 356,320 C342,410 300,452 256,462 C212,452 170,410 156,320 C140,210 182,110 256,16 Z" fill="none" stroke="#1c1917" stroke-width="4"/>
