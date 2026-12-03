@@ -78,6 +78,12 @@
       <h2 style="margin:0 0 4px;">Themes</h2>
       <p class="muted" style="margin:0 0 16px;">1,110 themes in 10 groups. Tap one to try it.</p>
       <div id="stateList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;"></div>
+      <div id="moodView" hidden>
+        <button id="moodBack" class="ft-btn-secondary" type="button">Back to all moods</button>
+        <h3 id="moodTitle" style="margin:16px 0 4px;"></h3>
+        <p id="moodCount" class="muted" style="margin:0 0 16px;"></p>
+        <div id="moodList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;"></div>
+      </div>
     </section>
 
     <section class="ft-card ft-rise" aria-label="What it looks like">
@@ -175,11 +181,53 @@
       generatedOption.textContent = theme.label;
       flagshipSel.value = theme.id;
     }
+    const moodView = document.getElementById("moodView");
+    const moodTitle = document.getElementById("moodTitle");
+    const moodCount = document.getElementById("moodCount");
+    const moodList = document.getElementById("moodList");
+    // Morning and Midday open on light first, so the tile shows what it
+    // promises. Night, Calm, and the rest open on dark first.
+    const LIGHT_FIRST = ["morning", "midday"];
+    function moodModeOrder(stateId) {
+      return LIGHT_FIRST.includes(stateId) ? ["light", "dim", "dark"] : ["dark", "dim", "light"];
+    }
+    function themeParts(theme) {
+      const parts = theme.id.split("-");
+      return { num: parseInt(parts[parts.length - 3], 10), mode: parts[parts.length - 2], tier: parts[parts.length - 1] };
+    }
+    function moodThemes(stateId) {
+      const order = moodModeOrder(stateId);
+      const tiers = ["soft", "crisp"];
+      return generated.filter(x => x.state === stateId).slice().sort((a, b) => {
+        const pa = themeParts(a), pb = themeParts(b);
+        return order.indexOf(pa.mode) - order.indexOf(pb.mode)
+          || tiers.indexOf(pa.tier) - tiers.indexOf(pb.tier)
+          || pa.num - pb.num;
+      });
+    }
+    function openMood(stateId) {
+      const state = COGNITIVE_STATES.find(s => s.id === stateId);
+      const list = moodThemes(stateId);
+      moodTitle.textContent = state.label;
+      moodCount.textContent = `${list.length} themes. Tap one to try it.`;
+      moodList.innerHTML = list.map(t => `<button type="button" class="ft-btn-secondary" data-theme-id="${t.id}" style="text-align:left;display:block;width:100%;"><strong>${t.label}</strong></button>`).join("");
+      moodList.querySelectorAll("button").forEach(btn => {
+        btn.onclick = () => {
+          const theme = generated.find(x => x.id === btn.dataset.themeId);
+          if (theme) { applyTheme(theme, true); syncSelectToGenerated(theme); document.getElementById("activePurpose").textContent = STATE_WORDS[theme.state]; }
+        };
+      });
+      stateList.style.display = "none";
+      moodView.hidden = false;
+      const first = list[0];
+      if (first) { applyTheme(first, true); syncSelectToGenerated(first); document.getElementById("activePurpose").textContent = STATE_WORDS[stateId]; }
+    }
+    document.getElementById("moodBack").onclick = () => {
+      moodView.hidden = true;
+      stateList.style.display = "grid";
+    };
     stateList.querySelectorAll("button").forEach(btn => {
-      btn.onclick = () => {
-        const theme = generated.find(x => x.state === btn.dataset.state);
-        if (theme) { applyTheme(theme, true); syncSelectToGenerated(theme); document.getElementById("activePurpose").textContent = STATE_WORDS[btn.dataset.state]; }
-      };
+      btn.onclick = () => openMood(btn.dataset.state);
     });
 
     const flagshipSel = document.getElementById("flagshipSel");
