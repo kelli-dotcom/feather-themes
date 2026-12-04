@@ -8,7 +8,7 @@
 //   createFeatherSwitcher({ container: document.body, themes: ["obsidian", "nord", "paper-light"] });
 //
 // What it does: builds a small <select> menu from the theme ids you pass
-// in (default: the 12 flagships), switches with one data-theme flip, and
+// in (default: the 15 flagships), switches with one data-theme flip, and
 // saves the manual pick in localStorage. That manual pick wins over auto
 // mode: it sets localStorage "feather-theme-mode" to "manual", so the
 // auto-time file will not override it until the dev calls startAuto again.
@@ -29,6 +29,9 @@ export const FEATHER_FLAGSHIPS = [
   "nord",
   "paper-light",
   "sandstone",
+  "espresso",
+  "rosewood",
+  "heaven",
 ];
 
 export const FEATHER_THEME_KEY = "feather-theme";

@@ -31,7 +31,7 @@ You need the kit files. Nothing to install, no extra pieces, and nothing else to
 There are three steps, in order.
 
 1. Add the files to your page. themes/themes.css holds the colours. switcher/feather-switcher.js does the flip.
-2. Pick a theme. The dropdown on the preview page holds the 15 named ones. The mood grid holds the 1,110 made ones.
+2. Pick a theme. The dropdown on the preview page holds the 15 named ones. The mood grid holds 10 moods. Tap a mood to open its full set of made ones, then pick light, dim, or dark, soft or crisp, and tap the one you want.
 3. Flip it. The switcher changes one setting and the whole page changes colour. That is all it does.
 
 See it working first, before you add anything. The preview page is here: https://kelli-dotcom.github.io/feather-themes/preview/

@@ -76,12 +76,16 @@
 
     <section class="ft-card" aria-label="Themes">
       <h2 style="margin:0 0 4px;">Themes</h2>
-      <p class="muted" style="margin:0 0 16px;">1,110 themes in 10 groups. Tap one to try it.</p>
+      <p class="muted" style="margin:0 0 16px;">1,110 themes in 10 moods. Tap a mood to open its themes.</p>
       <div id="stateList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;"></div>
       <div id="moodView" hidden>
         <button id="moodBack" class="ft-btn-secondary" type="button">Back to all moods</button>
         <h3 id="moodTitle" style="margin:16px 0 4px;"></h3>
         <p id="moodCount" class="muted" style="margin:0 0 16px;"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <label>Shade <select id="moodMode" aria-label="Shade" style="width:auto;"><option value="all">All shades</option><option value="light">Light</option><option value="dim">Dim</option><option value="dark">Dark</option></select></label>
+          <label>Feel <select id="moodTier" aria-label="Feel" style="width:auto;"><option value="all">All feels</option><option value="soft">Soft</option><option value="crisp">Crisp</option></select></label>
+        </div>
         <div id="moodList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;"></div>
       </div>
     </section>
@@ -129,26 +133,29 @@
   </div>
 
   <script type="module">
-    import { COGNITIVE_STATES, generateAllScientificThemes, toCssBlock, relativeLuminance } from "../src/engine.mjs";
+    import { COGNITIVE_STATES, generateAllScientificThemes, relativeLuminance } from "../src/engine.mjs";
     import { startAuto, stopAuto, FEATHER_MODE_KEY } from "../auto/feather-auto-time.js";
     import { startFamilyAuto, stopFamilyAuto } from "../auto/family-auto.js";
 
+    // Flagships in tokens.json order, with the tokens.json labels. cssSurface
+    // is the exact --ft-surface from themes/themes.css: see-through for the
+    // ten dark flagships, so the preview, the copy, and the file all match.
     const SCIENTIFIC_FLAGSHIPS = [
-      { id: "calm-lavender", label: "Calm Lavender", purpose: "For hard days — job search, money, exam prep.", tokens: { bg: "#161524", surface: "#211f36", surfaceSolid: "#211f36", border: "#3a375c", text: "#eceaf9", muted: "#b4afd8", accent: "#a78bfa" } },
-      { id: "morning-rose", label: "Morning Rose", purpose: "A gentle morning wake-up, without the glare.", tokens: { bg: "#fdf6f4", surface: "#fffbfa", surfaceSolid: "#fffbfa", border: "#e7d4cf", text: "#271b1d", muted: "#6e565b", accent: "#be5a74" } },
-      { id: "midday-sunlit", label: "Midday Sunlit", purpose: "Bright midday light. Good for school Chromebooks.", tokens: { bg: "#fcfaf2", surface: "#ffffff", surfaceSolid: "#ffffff", border: "#e5dec9", text: "#1c1917", muted: "#57534e", accent: "#0f766e" } },
-      { id: "sandstone", label: "Sandstone Light", purpose: "Afternoon-dip reading and calm sustained focus", tokens: { bg: "#f5f2eb", surface: "#fffdf9", surfaceSolid: "#fffdf9", border: "#d6cfc2", text: "#1c1917", muted: "#57534e", accent: "#047857" } },
-      { id: "forest", label: "Forest", purpose: "Long reads. Good for resting your mind.", tokens: { bg: "#08120e", surface: "#0f1f18", surfaceSolid: "#0f1f18", border: "#1e3a2f", text: "#e6f4ee", muted: "#86b3a0", accent: "#34d399" } },
-      { id: "golden-hour", label: "Golden Hour", purpose: "Evening wind-down", tokens: { bg: "#1c1317", surface: "#291c22", surfaceSolid: "#291c22", border: "#4a333d", text: "#f7ebe8", muted: "#d6b2ba", accent: "#e5989b" } },
-      { id: "obsidian", label: "Obsidian", purpose: "Late at night. Dark, with no glare.", tokens: { bg: "#09090b", surface: "#18181b", surfaceSolid: "#18181b", border: "#27272a", text: "#f4f4f5", muted: "#a1a1aa", accent: "#10b981" } },
-      { id: "paper-light", label: "Paper Light", purpose: "For serious work — legal and money.", tokens: { bg: "#f8fafc", surface: "#ffffff", surfaceSolid: "#ffffff", border: "#cbd5e1", text: "#0f172a", muted: "#475569", accent: "#059669" } },
-      { id: "nord", label: "Nord", purpose: "Plain and quiet. Good for numbers and charts.", tokens: { bg: "#2e3440", surface: "#3b4252", surfaceSolid: "#3b4252", border: "#4c566a", text: "#eceff4", muted: "#d8dee9", accent: "#88c0d0" } },
-      { id: "tokyo-night", label: "Tokyo Night", purpose: "Late-night coding. Cool blue, easy on the eyes.", tokens: { bg: "#1a1b26", surface: "#24283b", surfaceSolid: "#24283b", border: "#3b4261", text: "#c0caf5", muted: "#7aa2f7", accent: "#7dcfff" } },
-      { id: "catppuccin", label: "Catppuccin", purpose: "Soft pastels. Calm and easy to read.", tokens: { bg: "#1e1e2e", surface: "#313244", surfaceSolid: "#313244", border: "#45475a", text: "#cdd6f4", muted: "#a6adc8", accent: "#a6e3a1" } },
-      { id: "dracula", label: "Dracula", purpose: "Dark, with a bright pop of colour.", tokens: { bg: "#1e1f29", surface: "#282a36", surfaceSolid: "#282a36", border: "#44475a", text: "#f8f8f2", muted: "#bd93f9", accent: "#50fa7b" } },
-      { id: "espresso", label: "Espresso", purpose: "Dark and warm, like coffee before the day starts. Good for early mornings.", tokens: { bg: "#17100a", surface: "#251a11", surfaceSolid: "#251a11", border: "#3d2c1d", text: "#f5ebe1", muted: "#c9ab8d", accent: "#d08a4e" } },
-      { id: "rosewood", label: "Rosewood", purpose: "Soft rose. Warm and easy on the eyes.", tokens: { bg: "#1d1216", surface: "#2b1b21", surfaceSolid: "#2b1b21", border: "#4d2f3a", text: "#f9ecef", muted: "#d6a8b5", accent: "#e06a5b" } },
-      { id: "heaven", label: "Heaven", purpose: "Light and peaceful. Soft white, easy on the eyes all day.", tokens: { bg: "#fdfaf3", surface: "#ffffff", surfaceSolid: "#ffffff", border: "#cbb98d", text: "#1c1917", muted: "#57534e", accent: "#92400e" } },
+      { id: "obsidian", label: "Obsidian (Default)", mode: "dark", purpose: "Late at night. Dark, with no glare.", cssSurface: "rgba(24, 24, 27, 0.72)", tokens: { bg: "#09090b", surface: "#18181b", surfaceSolid: "#18181b", border: "#27272a", text: "#f4f4f5", muted: "#a1a1aa", accent: "#10b981" } },
+      { id: "morning-rose", label: "Morning Rose (Warm Light)", mode: "light", purpose: "A gentle morning wake-up, without the glare.", tokens: { bg: "#fdf6f4", surface: "#fffbfa", surfaceSolid: "#fffbfa", border: "#e7d4cf", text: "#271b1d", muted: "#6e565b", accent: "#be5a74" } },
+      { id: "midday-sunlit", label: "Midday Sunlit (Focus Boost)", mode: "light", purpose: "Bright midday light. Good for school Chromebooks.", tokens: { bg: "#fcfaf2", surface: "#ffffff", surfaceSolid: "#ffffff", border: "#e5dec9", text: "#1c1917", muted: "#57534e", accent: "#0f766e" } },
+      { id: "golden-hour", label: "Golden Hour (Velvet Dusk)", mode: "dark", purpose: "Evening wind-down", cssSurface: "rgba(41, 28, 34, 0.88)", tokens: { bg: "#1c1317", surface: "#291c22", surfaceSolid: "#291c22", border: "#4a333d", text: "#f7ebe8", muted: "#d6b2ba", accent: "#e5989b" } },
+      { id: "calm-lavender", label: "Calm Lavender (Serene)", mode: "dark", purpose: "For hard days — job search, money, exam prep.", cssSurface: "rgba(33, 31, 54, 0.88)", tokens: { bg: "#161524", surface: "#211f36", surfaceSolid: "#211f36", border: "#3a375c", text: "#eceaf9", muted: "#b4afd8", accent: "#a78bfa" } },
+      { id: "tokyo-night", label: "Tokyo Night", mode: "dark", purpose: "Late-night coding. Cool blue, easy on the eyes.", cssSurface: "rgba(36, 40, 59, 0.85)", tokens: { bg: "#1a1b26", surface: "#24283b", surfaceSolid: "#24283b", border: "#3b4261", text: "#c0caf5", muted: "#7aa2f7", accent: "#7dcfff" } },
+      { id: "catppuccin", label: "Catppuccin", mode: "dark", purpose: "Soft pastels. Calm and easy to read.", cssSurface: "rgba(49, 50, 68, 0.82)", tokens: { bg: "#1e1e2e", surface: "#313244", surfaceSolid: "#313244", border: "#45475a", text: "#cdd6f4", muted: "#a6adc8", accent: "#a6e3a1" } },
+      { id: "dracula", label: "Dracula", mode: "dark", purpose: "Dark, with a bright pop of colour.", cssSurface: "rgba(40, 42, 54, 0.88)", tokens: { bg: "#1e1f29", surface: "#282a36", surfaceSolid: "#282a36", border: "#44475a", text: "#f8f8f2", muted: "#bd93f9", accent: "#50fa7b" } },
+      { id: "forest", label: "Forest", mode: "dark", purpose: "Long reads. Good for resting your mind.", cssSurface: "rgba(15, 31, 24, 0.86)", tokens: { bg: "#08120e", surface: "#0f1f18", surfaceSolid: "#0f1f18", border: "#1e3a2f", text: "#e6f4ee", muted: "#86b3a0", accent: "#34d399" } },
+      { id: "nord", label: "Nord", mode: "dark", purpose: "Plain and quiet. Good for numbers and charts.", cssSurface: "rgba(59, 66, 82, 0.85)", tokens: { bg: "#2e3440", surface: "#3b4252", surfaceSolid: "#3b4252", border: "#4c566a", text: "#eceff4", muted: "#d8dee9", accent: "#88c0d0" } },
+      { id: "paper-light", label: "Paper Light", mode: "light", purpose: "For serious work — legal and money.", tokens: { bg: "#f8fafc", surface: "#ffffff", surfaceSolid: "#ffffff", border: "#cbd5e1", text: "#0f172a", muted: "#475569", accent: "#059669" } },
+      { id: "sandstone", label: "Sandstone Light", mode: "light", purpose: "Afternoon-dip reading and calm sustained focus", tokens: { bg: "#f5f2eb", surface: "#fffdf9", surfaceSolid: "#fffdf9", border: "#d6cfc2", text: "#1c1917", muted: "#57534e", accent: "#047857" } },
+      { id: "espresso", label: "Espresso", mode: "dark", purpose: "Dark and warm, like coffee before the day starts. Good for early mornings.", cssSurface: "rgba(37, 26, 17, 0.88)", tokens: { bg: "#17100a", surface: "#251a11", surfaceSolid: "#251a11", border: "#3d2c1d", text: "#f5ebe1", muted: "#c9ab8d", accent: "#d08a4e" } },
+      { id: "rosewood", label: "Rosewood", mode: "dark", purpose: "Soft rose. Warm and easy on the eyes.", cssSurface: "rgba(43, 27, 33, 0.88)", tokens: { bg: "#1d1216", surface: "#2b1b21", surfaceSolid: "#2b1b21", border: "#4d2f3a", text: "#f9ecef", muted: "#d6a8b5", accent: "#e06a5b" } },
+      { id: "heaven", label: "Heaven", mode: "light", purpose: "Light and peaceful. Soft white, easy on the eyes all day.", tokens: { bg: "#fdfaf3", surface: "#ffffff", surfaceSolid: "#ffffff", border: "#cbb98d", text: "#1c1917", muted: "#57534e", accent: "#92400e" } },
     ];
 
     // Plain words for each group of themes. What it feels like, when to use it.
@@ -205,21 +212,40 @@
           || pa.num - pb.num;
       });
     }
-    function openMood(stateId) {
-      const state = COGNITIVE_STATES.find(s => s.id === stateId);
-      const list = moodThemes(stateId);
-      moodTitle.textContent = state.label;
-      moodCount.textContent = `${list.length} themes. Tap one to try it.`;
-      moodList.innerHTML = list.map(t => `<button type="button" class="ft-btn-secondary" data-theme-id="${t.id}" style="text-align:left;display:block;width:100%;"><strong>${t.label}</strong></button>`).join("");
+    // The mood list shows every theme in the mood, label and id both, so
+    // any of the 1,110 can be picked — not just the first one. Shade and
+    // Feel narrow the list; All shows the whole mood, promised shade first.
+    let moodFullList = [];
+    const moodModeSel = document.getElementById("moodMode");
+    const moodTierSel = document.getElementById("moodTier");
+    function renderMoodList() {
+      const mode = moodModeSel.value;
+      const tier = moodTierSel.value;
+      const shown = moodFullList.filter(t => {
+        const p = themeParts(t);
+        return (mode === "all" || p.mode === mode) && (tier === "all" || p.tier === tier);
+      });
+      moodCount.textContent = `${shown.length} of ${moodFullList.length} themes. Tap one to try it.`;
+      moodList.innerHTML = shown.map(t => `<button type="button" class="ft-btn-secondary" data-theme-id="${t.id}" style="text-align:left;display:block;width:100%;"><strong>${t.label}</strong><span style="display:block;font-weight:normal;margin-top:2px;">${t.id}</span></button>`).join("");
       moodList.querySelectorAll("button").forEach(btn => {
         btn.onclick = () => {
           const theme = generated.find(x => x.id === btn.dataset.themeId);
           if (theme) { applyTheme(theme, true); syncSelectToGenerated(theme); document.getElementById("activePurpose").textContent = STATE_WORDS[theme.state]; }
         };
       });
+    }
+    moodModeSel.onchange = renderMoodList;
+    moodTierSel.onchange = renderMoodList;
+    function openMood(stateId) {
+      const state = COGNITIVE_STATES.find(s => s.id === stateId);
+      moodFullList = moodThemes(stateId);
+      moodTitle.textContent = state.label;
+      moodModeSel.value = "all";
+      moodTierSel.value = "all";
+      renderMoodList();
       stateList.style.display = "none";
       moodView.hidden = false;
-      const first = list[0];
+      const first = moodFullList[0];
       if (first) { applyTheme(first, true); syncSelectToGenerated(first); document.getElementById("activePurpose").textContent = STATE_WORDS[stateId]; }
     }
     document.getElementById("moodBack").onclick = () => {
@@ -239,6 +265,7 @@
       if (isManual) {
         stopAuto();
         stopFamilyAuto();
+        stayFamily = null;
         try { localStorage.setItem(FEATHER_MODE_KEY, "manual"); } catch {}
       }
       const r = document.documentElement.style;
@@ -249,7 +276,10 @@
       const mode = t.mode || (relativeLuminance(t.tokens.bg) > 0.5 ? "light" : "dark");
       r.setProperty("color-scheme", mode);
       r.setProperty("--ft-bg", t.tokens.bg);
-      r.setProperty("--ft-surface", t.tokens.surface);
+      // Flagships use the exact --ft-surface from themes.css (see-through
+      // for the dark ones), so the preview looks like the file. Made themes
+      // have no rule in themes.css, so they use their own solid surface.
+      r.setProperty("--ft-surface", t.cssSurface || t.tokens.surface);
       r.setProperty("--ft-surface-solid", t.tokens.surfaceSolid || t.tokens.surface);
       r.setProperty("--ft-border", t.tokens.border);
       r.setProperty("--ft-text", t.tokens.text);
@@ -280,19 +310,45 @@
       }
     };
 
+    // Stay with what is actually on screen. A flagship stays in its own
+    // family. A made theme stays in its mood family, using the made theme
+    // itself as the family. Never falls back to Sandstone. The picker, the
+    // status line, and the theme on screen all name the same variant.
+    let stayFamily = null;
     document.getElementById("familyBtn").onclick = () => {
       stopAuto();
-      const fam = SCIENTIFIC_FLAGSHIPS.find(x => x.id === flagshipSel.value) || SCIENTIFIC_FLAGSHIPS.find(x => x.id === active.id) || SCIENTIFIC_FLAGSHIPS[3];
-      const variant = startFamilyAuto(fam, (v) => applyTheme(v, false));
-      if (variant) document.getElementById("copyStatus").textContent = `Staying with ${fam.label}: ${variant.purpose}`;
+      const fam = stayFamily
+        || SCIENTIFIC_FLAGSHIPS.find(x => x.id === active.id)
+        || generated.find(x => x.id === active.id)
+        || null;
+      if (!fam) return;
+      stayFamily = fam;
+      const stay = (v) => {
+        applyTheme(v, false);
+        syncSelectToGenerated(v);
+        document.getElementById("activePurpose").textContent = v.purpose || "";
+        document.getElementById("copyStatus").textContent = `Staying with ${fam.label}: ${v.purpose}`;
+      };
+      startFamilyAuto(fam, stay);
     };
 
+    // The copied block is exactly what themes.css gives for a flagship —
+    // same see-through surface — and a full stand-alone block for a made
+    // theme, which has no rule in themes.css. Flagships carry their mode
+    // now, so color-scheme is never undefined.
+    function toPreviewCssBlock(theme) {
+      const t = theme.tokens;
+      const mode = theme.mode || (relativeLuminance(t.bg) > 0.5 ? "light" : "dark");
+      const surface = theme.cssSurface || t.surface;
+      return `[data-theme="${theme.id}"] {\n  color-scheme: ${mode};\n  --ft-bg: ${t.bg};\n  --ft-surface: ${surface};\n  --ft-surface-solid: ${t.surfaceSolid};\n  --ft-border: ${t.border};\n  --ft-text: ${t.text};\n  --ft-muted: ${t.muted};\n  --ft-accent: ${t.accent};\n}`;
+    }
+
     document.getElementById("copyCss").onclick = () => {
-      navigator.clipboard.writeText(toCssBlock(active));
+      navigator.clipboard.writeText(toPreviewCssBlock(active));
       document.getElementById("copyStatus").textContent = `Copied ${active.id}`;
     };
 
-    applyTheme(SCIENTIFIC_FLAGSHIPS[3], false);
+    applyTheme(SCIENTIFIC_FLAGSHIPS.find(f => f.id === "sandstone"), false);
     flagshipSel.value = "sandstone";
   </script>
 </body>
